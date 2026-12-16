@@ -14,14 +14,14 @@
   <meta property="og:url" content="https://inkguy.kr/" />
   <meta property="og:title" content="잉크가이 | 프린터·복합기 임대 및 유지보수 전문기업" />
   <meta property="og:description" content="프린터 임대, 복합기 임대, 잉크·토너 공급, 유지보수까지 한 번에 지원하는 사무기기 전문기업 잉크가이." />
-  <meta property="og:image" content="https://inkguy.kr/assets/images/copier-office.png" />
+  <meta property="og:image" content="https://inkguy.kr/assets/images/og-cover.jpg" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://inkguy.kr/" />
   <meta property="twitter:title" content="잉크가이 | 프린터·복합기 임대 및 유지보수 전문기업" />
   <meta property="twitter:description" content="프린터 임대, 복합기 임대, 잉크·토너 공급, 유지보수까지 한 번에 지원하는 사무기기 전문기업 잉크가이." />
-  <meta property="twitter:image" content="https://inkguy.kr/assets/images/copier-office.png" />
+  <meta property="twitter:image" content="https://inkguy.kr/assets/images/og-cover.jpg" />
 
   <!-- Local SEO JSON-LD Schema Markup -->
   <script type="application/ld+json">
@@ -29,7 +29,7 @@
     "@context": "https://schema.org",
     "@type": "OfficeEquipmentRentalService",
     "name": "잉크가이",
-    "image": "https://inkguy.kr/assets/images/copier-office.png",
+    "image": "https://inkguy.kr/assets/images/og-cover.jpg",
     "telephone": "031-205-9247",
     "email": "ceo@inkguy.kr",
     "url": "https://inkguy.kr",
@@ -58,13 +58,57 @@
   }
   </script>
 
+  <!-- FAQ JSON-LD Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "우리 사무실에 어떤 기기가 맞을지 잘 모르겠어요.",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "월 출력량과 사용 인원, 주로 뽑으시는 문서 종류(단순 서류, 계약서, 컬러 도면 등)만 편하게 알려주세요! 가장 가성비 좋고 잔고장 없는 알맞은 모델과 최적 요금제를 콕 짚어 추천해 드립니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "토너나 잉크가 떨어지면 추가 비용이 드나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아닙니다! 임대 계약 기간 동안 잉크, 토너, 드럼 등 모든 핵심 소모품(용지 제외)은 전액 100% 무상으로 제공됩니다. 소진되기 전에 정기 점검을 통해 미리미리 채워드리므로 업무가 끊길 걱정이 전혀 없습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "월 임대료는 어떤 기준으로 결정되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "기기 사양(프린터/복합기 속도), 월 약정 매수(흑백/컬러), 약정 계약 기간에 따라 결정됩니다. 불필요하게 비싼 고스펙 기기 대신, 실제 사용량에 딱 맞는 실속 요금제로 설계해 드리니 부담 없이 상담받아 보세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "원격지원은 언제 어떻게 이용하면 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "새 PC로 바꿨을 때의 프린터 드라이버 재설치, 갑작스러운 스캔 폴더 연결 오류 등 소프트웨어 문제는 원격지원으로 기사 방문을 기다릴 필요 없이 1~2분 만에 시원하게 해결해 드립니다."
+        }
+      }
+    ]
+  }
+  </script>
+
   <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon" />
+  <link rel="preload" as="image" href="assets/images/copier-office.webp" fetchpriority="high" />
   <link rel="stylesheet" as="style" crossorigin
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
   <link rel="stylesheet" href="styles.css" />
   <script>
     (function () {
-      const theme = localStorage.getItem('inkguy-theme') || 'light';
+      const saved = localStorage.getItem('inkguy-theme');
+      const theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
@@ -151,7 +195,7 @@
     <section class="hero" id="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">20년 실무 경험 · 프린터·복합기 렌탈 전문 INKGUY</span>
+          <span class="eyebrow">20년 실무 경험 · 프린터·복합기 임대 전문 INKGUY</span>
           <h1>복잡한 프린터·복합기 고민,<br />설치부터 유지보수까지 알아서 척척</h1>
           <p>
             토너 떨어질 걱정 없이, 기기 고장 걱정 없이!<br />
@@ -163,9 +207,9 @@
           </div>
           <div class="hero-meta">수원 · 용인 · 화성 전지역 빠른 방문 상담</div>
         </div>
-        <div class="hero-visual" aria-label="프린터와 복합기 장비 일러스트">
-          <img src="assets/images/copier-office.png" alt="잉크가이 사무실 맞춤형 복합기 렌탈 및 유지보수"
-            style="width:100%; border-radius:18px; display:block;">
+        <div class="hero-visual">
+          <img src="assets/images/copier-office.webp" alt="잉크가이 사무실 맞춤형 복합기 임대 및 유지보수"
+            width="800" height="800" fetchpriority="high" decoding="async">
         </div>
       </div>
     </section>
@@ -200,11 +244,11 @@
         <div class="card-grid">
           <a href="printer.html" class="card">
             <h3>프린터 임대</h3>
-            <p>자리 차지는 적고 인쇄는 빠르게! 가성비 실속형 프린터 렌탈</p>
+            <p>자리 차지는 적고 인쇄는 빠르게! 가성비 실속형 프린터 임대</p>
           </a>
           <a href="copier.html" class="card">
             <h3>복합기 임대</h3>
-            <p>출력·복사·스캔·팩스를 한 번에! 사무실 필수 고성능 복합기 렌탈</p>
+            <p>출력·복사·스캔·팩스를 한 번에! 사무실 필수 고성능 복합기 임대</p>
           </a>
           <a href="supplies.html" class="card">
             <h3>잉크·토너 공급</h3>
@@ -226,7 +270,7 @@
         <div class="card-grid">
           <article class="card">
             <h3>소형 사무실 · 1인 기업</h3>
-            <p>공간 효율 UP, 월 렌탈료 부담 DOWN! 알뜰 실속형 세팅</p>
+            <p>공간 효율 UP, 월 임대료 부담 DOWN! 알뜰 실속형 세팅</p>
           </article>
           <article class="card">
             <h3>학원 · 교습소 · 독서실</h3>
@@ -272,7 +316,7 @@
           <span class="pill">약정 기간 편하게 협의</span>
           <span class="pill">임대 기간 소모품 100% 무상</span>
         </div>
-        <p style="margin-top: 18px">
+        <p class="pricing-desc">
           사무실 월 출력량과 선호하시는 기능에 맞춰 가장 경제적인 요금제를 찾아드립니다.
         </p>
         <a class="button button-primary" href="#contact">내 맞춤 견적 알아보기</a>
@@ -311,22 +355,22 @@
         </div>
         <div class="setup-grid">
           <article class="setup-card">
-            <img class="setup-image" src="assets/images/printer-small.png" alt="소형 사무실용 고속 프린터">
+            <img class="setup-image" src="assets/images/printer-small.webp" alt="소형 사무실용 고속 프린터" width="800" height="800" loading="lazy" decoding="async">
             <h3>소형 사무실 추천</h3>
             <p>책상 위나 좁은 틈새에 쏙 들어가는 콤팩트 고속 기기</p>
           </article>
           <article class="setup-card">
-            <img class="setup-image" src="assets/images/copier-large.png" alt="학원·학교 대량 출력용 고속 흑백 복합기">
+            <img class="setup-image" src="assets/images/copier-large.webp" alt="학원·학교 대량 출력용 고속 흑백 복합기" width="800" height="800" loading="lazy" decoding="async">
             <h3>학원·교습소 추천</h3>
             <p>하루 수백 장도 막힘없이 뽑아내는 대용량 흑백/컬러 기기</p>
           </article>
           <article class="setup-card">
-            <img class="setup-image" src="assets/images/copier-scan.png" alt="병원·의원 빠른 출력 및 고해상도 스캔 복합기">
+            <img class="setup-image" src="assets/images/copier-scan.webp" alt="병원·의원 빠른 출력 및 고해상도 스캔 복합기" width="800" height="800" loading="lazy" decoding="async">
             <h3>병원·의원 추천</h3>
             <p>접수대에서 바로 신분증 복사·스캔 및 차트 초고속 인쇄</p>
           </article>
           <article class="setup-card">
-            <img class="setup-image" src="assets/images/copier-office.png" alt="기업·관공서 맞춤형 복합기 및 정기 유지보수">
+            <img class="setup-image" src="assets/images/copier-office.webp" alt="기업·관공서 맞춤형 복합기 및 정기 유지보수" width="800" height="800" loading="lazy" decoding="async">
             <h3>일반 기업 추천</h3>
             <p>부서 전원이 함께 써도 넉넉한 스탠드형 프리미엄 복합기</p>
           </article>
@@ -358,7 +402,7 @@
           <h2>수원 · 용인 · 화성 직영 방문 서비스</h2>
           <p>
             수원, 용인, 화성 전지역은 잉크가이가 직접 찾아가 꼼꼼하게 설치하고 관리해 드립니다.<br />
-            <small style="opacity:0.9;">* 인근 기타 지역도 장비 조건에 따라 친절하게 상담해 드립니다.</small>
+            <small>* 인근 기타 지역도 장비 조건에 따라 친절하게 상담해 드립니다.</small>
           </p>
         </div>
       </div>
@@ -386,13 +430,13 @@
               <span class="faq-icon"></span>
             </summary>
             <div class="faq-answer">
-              <p>아닙니다! 렌탈 계약 기간 동안 잉크, 토너, 드럼 등 모든 핵심 소모품(용지 제외)은 전액 100% 무상으로 제공됩니다. 소진되기 전에 정기 점검을 통해 미리미리 채워드리므로 업무가
+              <p>아닙니다! 임대 계약 기간 동안 잉크, 토너, 드럼 등 모든 핵심 소모품(용지 제외)은 전액 100% 무상으로 제공됩니다. 소진되기 전에 정기 점검을 통해 미리미리 채워드리므로 업무가
                 끊길 걱정이 전혀 없습니다.</p>
             </div>
           </details>
           <details class="faq-item">
             <summary class="faq-question">
-              <h3>월 렌탈료는 어떤 기준으로 결정되나요?</h3>
+              <h3>월 임대료는 어떤 기준으로 결정되나요?</h3>
               <span class="faq-icon"></span>
             </summary>
             <div class="faq-answer">
@@ -478,7 +522,7 @@
       </div>
     </section>
 
-    <section class="section section-white" style="padding: 60px 0; text-align: center;">
+    <section class="section section-white coupang-section">
       <div class="container">
         <div class="coupang-ad-wrapper">
           <script src="https://ads-partners.coupang.com/g.js"></script>
@@ -486,7 +530,7 @@
             new PartnersCoupang.G({ "id": 987701, "template": "carousel", "trackingCode": "AF4851872", "width": "408", "height": "140", "tsource": "" });
           </script>
         </div>
-        <p style="margin-top: 14px; font-size: 13px; color: #667085; text-align: center;">
+        <p class="coupang-disclosure">
           이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
         </p>
       </div>
@@ -533,7 +577,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 INKGUY. All rights reserved.</p>
+        <p>&copy; <span class="js-copyright-year">2026</span> INKGUY. All rights reserved.</p>
         <div class="footer-bottom-links">
           <a href="sitemap.html">사이트맵</a>
           <a href="#contact">문의하기</a>

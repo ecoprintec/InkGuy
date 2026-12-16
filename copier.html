@@ -30,22 +30,24 @@
   <meta property="og:url" content="https://inkguy.kr/copier.html" />
   <meta property="og:title" content="복합기 임대 | 출력·복사·스캔 통합 솔루션" />
   <meta property="og:description" content="출력, 복사, 스캔이 많은 업무 환경에 적합한 복합기 임대 서비스를 제공합니다. 설치부터 유지보수까지 함께 지원합니다." />
-  <meta property="og:image" content="https://inkguy.kr/assets/images/copier-large.png" />
+  <meta property="og:image" content="https://inkguy.kr/assets/images/og-cover.jpg" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://inkguy.kr/copier.html" />
   <meta property="twitter:title" content="복합기 임대 | 출력·복사·스캔 통합 솔루션" />
   <meta property="twitter:description" content="출력, 복사, 스캔이 많은 업무 환경에 적합한 복합기 임대 서비스를 제공합니다. 설치부터 유지보수까지 함께 지원합니다." />
-  <meta property="twitter:image" content="https://inkguy.kr/assets/images/copier-large.png" />
+  <meta property="twitter:image" content="https://inkguy.kr/assets/images/og-cover.jpg" />
 
   <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon" />
+  <link rel="preload" as="image" href="assets/images/copier-large.webp" fetchpriority="high" />
   <link rel="stylesheet" as="style" crossorigin
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
   <link rel="stylesheet" href="styles.css" />
   <script>
     (function () {
-      const theme = localStorage.getItem('inkguy-theme') || 'light';
+      const saved = localStorage.getItem('inkguy-theme');
+      const theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
@@ -132,7 +134,7 @@
     <section class="hero" id="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">사무실 필수 고성능 복합기 렌탈</span>
+          <span class="eyebrow">사무실 필수 고성능 복합기 임대</span>
           <h1>인쇄·복사·스캔·팩스를 한 번에!<br />사무실 필수 고성능 복합기</h1>
           <p>
             문서 출력이 많은 학원, 학교, 병원, 일반 기업까지!<br />
@@ -145,8 +147,8 @@
           <div class="hero-meta">수원 · 용인 · 화성 전지역 빠른 방문 설치</div>
         </div>
         <div class="hero-visual">
-          <img src="assets/images/copier-large.png" alt="사무실용 고성능 복합기 임대 및 출력·복사·스캔 솔루션"
-            style="width:100%; border-radius:18px; display:block;">
+          <img src="assets/images/copier-large.webp" alt="사무실용 고성능 복합기 임대 및 출력·복사·스캔 솔루션"
+            width="800" height="800" fetchpriority="high" decoding="async">
         </div>
       </div>
     </section>
@@ -154,7 +156,7 @@
     <section class="section section-white">
       <div class="container">
         <div class="section-heading">
-          <h2>복합기 렌탈, 왜 잉크가이일까요?</h2>
+          <h2>복합기 임대, 왜 잉크가이일까요?</h2>
         </div>
         <div class="card-grid">
           <article class="card">
@@ -183,28 +185,28 @@
           <h2>수원 · 용인 · 화성 직영 방문 서비스</h2>
           <p>
             수원, 용인, 화성 전지역은 잉크가이가 직접 찾아가 꼼꼼하게 설치하고 관리해 드립니다.<br />
-            <small style="opacity:0.9;">* 인근 기타 지역도 장비 조건에 따라 친절하게 상담해 드립니다.</small>
+            <small>* 인근 기타 지역도 장비 조건에 따라 친절하게 상담해 드립니다.</small>
           </p>
         </div>
       </div>
     </section>
 
-    <section class="section section-white" style="text-align: center;">
-      <div class="container" style="max-width: 800px; margin: 0 auto;">
-        <span class="eyebrow" style="margin-bottom: 16px;">빠르고 친절한 1:1 상담</span>
-        <h2 style="margin-bottom: 16px;">우리 사무실에 딱 맞는 복합기, 맞춤 상담받아보세요!</h2>
-        <p style="margin-bottom: 28px; font-size: 17px; line-height: 1.6;">
+    <section class="section section-white">
+      <div class="container cta-center">
+        <span class="eyebrow">빠르고 친절한 1:1 상담</span>
+        <h2>우리 사무실에 딱 맞는 복합기, 맞춤 상담받아보세요!</h2>
+        <p>
           흑백 위주인지, 컬러 문서가 많은지, 팩스나 A3 도면이 필요한지 알려주세요.<br>
           예산과 월 출력량에 꼭 맞는 가장 알찬 모델과 투명한 견적을 바로 안내해 드립니다.
         </p>
-        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <div class="cta-actions">
           <a class="button button-primary" href="index.html?service=copier#contact">온라인 무료 견적 신청</a>
           <a class="button button-secondary" href="tel:031-205-9247">직통 전화 상담 031-205-9247</a>
         </div>
       </div>
     </section>
 
-    <section class="section section-white" style="padding: 60px 0; text-align: center;">
+    <section class="section section-white coupang-section">
       <div class="container">
         <div class="coupang-ad-wrapper">
           <script src="https://ads-partners.coupang.com/g.js"></script>
@@ -212,7 +214,7 @@
             new PartnersCoupang.G({ "id": 987701, "template": "carousel", "trackingCode": "AF4851872", "width": "408", "height": "140", "tsource": "" });
           </script>
         </div>
-        <p style="margin-top: 14px; font-size: 13px; color: #667085; text-align: center;">
+        <p class="coupang-disclosure">
           이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
         </p>
       </div>
@@ -259,7 +261,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 INKGUY. All rights reserved.</p>
+        <p>&copy; <span class="js-copyright-year">2026</span> INKGUY. All rights reserved.</p>
         <div class="footer-bottom-links">
           <a href="sitemap.html">사이트맵</a>
           <a href="index.html?service=copier#contact">문의하기</a>

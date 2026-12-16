@@ -339,7 +339,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeToggles = document.querySelectorAll('.theme-toggle');
 
   function getPreferredTheme() {
-    return localStorage.getItem('inkguy-theme') || 'light';
+    const saved = localStorage.getItem('inkguy-theme');
+    if (saved) return saved;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
   function applyTheme(theme, save = true) {
@@ -355,7 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Initialize theme (default to light mode unless explicitly saved)
+  // Initialize theme (saved choice first, otherwise follow OS color scheme)
   applyTheme(getPreferredTheme(), !!localStorage.getItem('inkguy-theme'));
 
   themeToggles.forEach(toggle => {
@@ -364,5 +366,22 @@ document.addEventListener('DOMContentLoaded', () => {
       const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
       applyTheme(newTheme, true);
     });
+  });
+
+  // Follow OS theme changes until the user picks a theme explicitly.
+  const darkModeQuery = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  if (darkModeQuery) {
+    const handleOsThemeChange = (event) => {
+      if (!localStorage.getItem('inkguy-theme')) {
+        applyTheme(event.matches ? 'dark' : 'light', false);
+      }
+    };
+    if (darkModeQuery.addEventListener) darkModeQuery.addEventListener('change', handleOsThemeChange);
+    else if (darkModeQuery.addListener) darkModeQuery.addListener(handleOsThemeChange);
+  }
+
+  // 6. Copyright Year Auto-Update
+  document.querySelectorAll('.js-copyright-year').forEach(el => {
+    el.textContent = new Date().getFullYear();
   });
 });
