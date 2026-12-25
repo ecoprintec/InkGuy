@@ -3,15 +3,26 @@
  */
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Mobile Menu Drawer Navigation
+  const siteHeader = document.querySelector('.site-header');
   const menuToggle = document.querySelector('.menu-toggle');
   const mobileOverlay = document.querySelector('.mobile-overlay');
   const nav = document.querySelector('.nav');
   const body = document.body;
 
+  function syncHeaderHeight() {
+    if (siteHeader) {
+      document.documentElement.style.setProperty('--header-height', `${siteHeader.offsetHeight}px`);
+    }
+  }
+
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight);
+
   if (menuToggle && mobileOverlay && nav) {
     const dropdowns = document.querySelectorAll('.nav .dropdown');
 
     function setMenuState(isOpen) {
+      if (isOpen) syncHeaderHeight();
       body.classList.toggle('menu-open', isOpen);
       menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       menuToggle.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
