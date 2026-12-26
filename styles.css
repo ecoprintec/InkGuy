@@ -779,18 +779,25 @@ textarea {
     transition-delay: 0s;
   }
 
-  /* iOS Safari는 body만 잠겨도 스크롤이 새므로 html까지 잠그고 body를 고정한다.
-     메뉴 열 때 이미 상단으로 이동하므로 fixed 전환 시 위치 손실이 없다 */
+  /* iOS Safari는 body만 잠겨도 스크롤이 새므로 html까지 잠그고 body를 현재 스크롤 위치에 고정한다.
+     body가 fixed가 되면 sticky 헤더가 body 기준이 되므로 헤더도 viewport 상단에 고정한다. */
   html.menu-open {
     overflow: hidden;
   }
 
   body.menu-open {
     position: fixed;
+    left: 0;
+    right: 0;
+    padding-top: var(--header-height);
+    overflow: hidden;
+  }
+
+  body.menu-open .site-header {
+    position: fixed;
     top: 0;
     left: 0;
     right: 0;
-    overflow: hidden;
   }
 
   /* Mobile GNB links formatting */
@@ -1042,7 +1049,6 @@ a.card:hover h3 {
 
 @media (min-width: 981px) {
   .dropdown:hover .dropdown-content,
-  .dropdown:focus-within .dropdown-content,
   .dropdown.is-open .dropdown-content {
     display: block;
   }

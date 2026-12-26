@@ -20,9 +20,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (menuToggle && mobileOverlay && nav) {
     const dropdowns = document.querySelectorAll('.nav .dropdown');
+    let savedScrollY = 0;
 
-    function setMenuState(isOpen) {
-      if (isOpen) syncHeaderHeight();
+    function restoreScrollPosition(targetScrollY) {
+      const root = document.documentElement;
+      const previousBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      try {
+        window.scrollTo({ top: targetScrollY, left: 0, behavior: 'instant' });
+      } catch (error) {
+        window.scrollTo(0, targetScrollY);
+      }
+      root.style.scrollBehavior = previousBehavior;
+    }
+
+    function setMenuState(isOpen, options = {}) {
+      const { restoreScroll = true } = options;
+      const wasOpen = body.classList.contains('menu-open');
+
+      if (isOpen && !wasOpen) {
+        syncHeaderHeight();
+        savedScrollY = window.scrollY;
+        body.style.top = `-${savedScrollY}px`;
+      }
+
       document.documentElement.classList.toggle('menu-open', isOpen);
       body.classList.toggle('menu-open', isOpen);
       menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
@@ -33,39 +54,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const trigger = dropdown.querySelector(':scope > a');
         if (trigger) trigger.setAttribute('aria-expanded', 'false');
       });
-    }
 
-    // `focus()`에 의존한 스크롤은 iOS Safari에서 동작하지 않고, `html { scroll-behavior: smooth }`
-    // 때문에 즉시 이동하지 않는다. 드로어가 `body.menu-open`으로 스크롤이 잠기기 전에 상단으로 이동한다.
-    function scrollToTopInstantly() {
-      const root = document.documentElement;
-      const previousBehavior = root.style.scrollBehavior;
-      root.style.scrollBehavior = 'auto';   // CSS의 smooth 스크롤 무력화
-
-      try {
-        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-      } catch (error) {
-        window.scrollTo(0, 0);              // options 인자를 받지 못하는 브라우저 대비
+      if (!isOpen && wasOpen) {
+        body.style.top = '';
+        if (restoreScroll) restoreScrollPosition(savedScrollY);
       }
-
-      if (window.scrollY !== 0) root.scrollTop = 0;
-      root.style.scrollBehavior = previousBehavior;
-
-      // 진행 중이던 smooth 스크롤이 남아 몇 px 밀리는 경우 대비
-      requestAnimationFrame(() => {
-        if (window.scrollY === 0) return;
-        root.style.scrollBehavior = 'auto';
-        root.scrollTop = 0;
-        root.style.scrollBehavior = previousBehavior;
-      });
     }
 
     function toggleMenu() {
       const shouldOpen = !body.classList.contains('menu-open');
-      if (shouldOpen) {
-        scrollToTopInstantly();
-        nav.scrollTop = 0;
-      }
+      if (shouldOpen) nav.scrollTop = 0;
       setMenuState(shouldOpen);
       if (shouldOpen) {
         requestAnimationFrame(() => {
@@ -75,8 +73,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    function closeMenu(restoreFocus = false) {
-      setMenuState(false);
+    function closeMenu(restoreFocus = false, options = {}) {
+      setMenuState(false, options);
       if (restoreFocus) menuToggle.focus({ preventScroll: true });
     }
 
@@ -94,9 +92,6 @@ document.addEventListener('DOMContentLoaded', () => {
           dropdown.classList.remove('is-open');
           if (trigger) trigger.setAttribute('aria-expanded', 'false');
         }
-      });
-      dropdown.addEventListener('focusin', () => {
-        if (window.innerWidth > 980 && trigger) trigger.setAttribute('aria-expanded', 'true');
       });
       dropdown.addEventListener('focusout', event => {
         if (window.innerWidth > 980 && !dropdown.contains(event.relatedTarget)) {
@@ -124,13 +119,18 @@ document.addEventListener('DOMContentLoaded', () => {
           const isSamePageAnchor = destination.origin === window.location.origin &&
             destination.pathname === window.location.pathname &&
             destination.search === window.location.search && destination.hash;
-          closeMenu(!isSamePageAnchor);
+          closeMenu(!isSamePageAnchor, { restoreScroll: !isSamePageAnchor });
 
           if (isSamePageAnchor) {
             const target = document.getElementById(decodeURIComponent(destination.hash.slice(1)));
             if (target) {
               if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-              requestAnimationFrame(() => target.focus({ preventScroll: true }));
+              requestAnimationFrame(() => {
+                target.scrollIntoView({
+                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+                });
+                target.focus({ preventScroll: true });
+              });
             }
           }
         }
