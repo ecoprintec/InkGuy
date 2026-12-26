@@ -2,21 +2,38 @@
  * INKGUY - Main Interactive JavaScript Module
  */
 document.addEventListener('DOMContentLoaded', () => {
+  const prefersReducedMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  const getScrollBehavior = () => (prefersReducedMotionQuery && prefersReducedMotionQuery.matches ? 'auto' : 'smooth');
+
   // 1. Mobile Menu Drawer Navigation
   const siteHeader = document.querySelector('.site-header');
   const menuToggle = document.querySelector('.menu-toggle');
   const mobileOverlay = document.querySelector('.mobile-overlay');
   const nav = document.querySelector('.nav');
   const body = document.body;
+  let lastHeaderHeight = 0;
+  let closeMenuOnDesktop = null;
 
   function syncHeaderHeight() {
-    if (siteHeader) {
-      document.documentElement.style.setProperty('--header-height', `${siteHeader.offsetHeight}px`);
+    if (!siteHeader) return;
+    const height = siteHeader.offsetHeight;
+    if (height !== lastHeaderHeight) {
+      lastHeaderHeight = height;
+      document.documentElement.style.setProperty('--header-height', `${height}px`);
     }
   }
 
   syncHeaderHeight();
-  window.addEventListener('resize', syncHeaderHeight);
+
+  let resizeRafId = null;
+  window.addEventListener('resize', () => {
+    if (resizeRafId !== null) return;
+    resizeRafId = requestAnimationFrame(() => {
+      resizeRafId = null;
+      syncHeaderHeight();
+      if (closeMenuOnDesktop) closeMenuOnDesktop();
+    });
+  }, { passive: true });
 
   if (menuToggle && mobileOverlay && nav) {
     const dropdowns = document.querySelectorAll('.nav .dropdown');
@@ -126,9 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (target) {
               if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
               requestAnimationFrame(() => {
-                target.scrollIntoView({
-                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-                });
+                target.scrollIntoView({ behavior: getScrollBehavior() });
                 target.focus({ preventScroll: true });
               });
             }
@@ -176,9 +191,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    window.addEventListener('resize', () => {
+    closeMenuOnDesktop = () => {
       if (window.innerWidth > 980 && body.classList.contains('menu-open')) closeMenu();
-    });
+    };
 
     // 데스크톱 드롭다운: Enter/Space는 서브메뉴 토글(앵커 이동 방지), ArrowDown은 첫 항목으로 포커스
     serviceTriggers.forEach(trigger => {
@@ -203,37 +218,68 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    setMenuState(false);
+    mobileOverlay.setAttribute('aria-hidden', 'true');
   }
 
   // 2. Scroll to Top Floating Button
   const scrollTopBtn = document.querySelector('.scroll-to-top');
 
   if (scrollTopBtn) {
+    let isScrollTopVisible = false;
+
     function updateScrollTopVisibility() {
-      if (window.scrollY > 300) {
-        scrollTopBtn.classList.add('is-visible');
-      } else {
-        scrollTopBtn.classList.remove('is-visible');
-      }
+      const shouldShow = window.scrollY > 300;
+      if (shouldShow === isScrollTopVisible) return;
+      isScrollTopVisible = shouldShow;
+      scrollTopBtn.classList.toggle('is-visible', shouldShow);
     }
 
     window.addEventListener('scroll', updateScrollTopVisibility, { passive: true });
     updateScrollTopVisibility();
 
     scrollTopBtn.addEventListener('click', () => {
-      window.scrollTo({
-        top: 0,
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-      });
+      window.scrollTo({ top: 0, behavior: getScrollBehavior() });
     });
   }
 
   // 3. Formspree AJAX Contact Form Handling
   const form = document.querySelector('#contact form');
   if (form) {
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton ? submitButton.textContent.trim() : '문의하기';
     let isCooldown = false;
     let cooldownTimer = null;
+
+    function resetButton() {
+      isCooldown = false;
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+        submitButton.removeAttribute('aria-label');
+      }
+    }
+
+    function startCooldown(seconds) {
+      isCooldown = true;
+      let remaining = seconds;
+      if (!submitButton) return;
+      submitButton.disabled = true;
+      submitButton.textContent = `재문의 대기 중 (${remaining}초)`;
+      submitButton.setAttribute('aria-label', `재문의 대기 중, ${remaining}초`);
+
+      if (cooldownTimer) clearInterval(cooldownTimer);
+      cooldownTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          submitButton.textContent = `재문의 대기 중 (${remaining}초)`;
+          submitButton.setAttribute('aria-label', `재문의 대기 중, ${remaining}초`);
+        } else {
+          clearInterval(cooldownTimer);
+          cooldownTimer = null;
+          resetButton();
+        }
+      }, 1000);
+    }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -241,9 +287,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isCooldown) {
         return;
       }
-
-      const submitButton = form.querySelector('button[type="submit"]');
-      const originalButtonText = submitButton ? submitButton.textContent.trim() : '문의하기';
 
       if (submitButton) {
         submitButton.disabled = true;
@@ -283,38 +326,6 @@ document.addEventListener('DOMContentLoaded', () => {
         showFormMessage(form, 'error', '네트워크 연결 오류: 인터넷 연결 상태를 확인 후 다시 시도해 주세요.');
         resetButton();
       }
-
-      function startCooldown(seconds) {
-        isCooldown = true;
-        let remaining = seconds;
-        if (submitButton) {
-          submitButton.disabled = true;
-          submitButton.textContent = `재문의 대기 중 (${remaining}초)`;
-          submitButton.setAttribute('aria-label', `재문의 대기 중, ${remaining}초`);
-
-          if (cooldownTimer) clearInterval(cooldownTimer);
-          cooldownTimer = setInterval(() => {
-            remaining -= 1;
-            if (remaining > 0) {
-              submitButton.textContent = `재문의 대기 중 (${remaining}초)`;
-              submitButton.setAttribute('aria-label', `재문의 대기 중, ${remaining}초`);
-            } else {
-              clearInterval(cooldownTimer);
-              cooldownTimer = null;
-              resetButton();
-            }
-          }, 1000);
-        }
-      }
-
-      function resetButton() {
-        isCooldown = false;
-        if (submitButton) {
-          submitButton.disabled = false;
-          submitButton.textContent = originalButtonText;
-          submitButton.removeAttribute('aria-label');
-        }
-      }
     });
   }
 
@@ -333,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
       targetForm.appendChild(messageDiv);
     }
 
-    messageDiv.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+    messageDiv.scrollIntoView({ behavior: getScrollBehavior(), block: 'nearest' });
   }
 
   // 4. Auto-select Service in Contact Form based on URL parameter or link context
@@ -400,28 +411,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 5. Dark Mode Theme Toggle
   const themeToggles = document.querySelectorAll('.theme-toggle');
-
-  function getPreferredTheme() {
-    const saved = localStorage.getItem('inkguy-theme');
-    if (saved) return saved;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
+  const darkModeQuery = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
 
   function applyTheme(theme, save = true) {
     document.documentElement.setAttribute('data-theme', theme);
     if (save) {
       localStorage.setItem('inkguy-theme', theme);
     }
+    const isDark = theme === 'dark';
+    const label = isDark ? '라이트 모드로 전환' : '다크 모드로 전환';
     themeToggles.forEach(toggle => {
-      const isDark = theme === 'dark';
-      toggle.setAttribute('aria-label', isDark ? '라이트 모드로 전환' : '다크 모드로 전환');
-      toggle.setAttribute('title', isDark ? '라이트 모드로 전환' : '다크 모드로 전환');
+      toggle.setAttribute('aria-label', label);
+      toggle.setAttribute('title', label);
       toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
     });
   }
 
   // Initialize theme (saved choice first, otherwise follow OS color scheme)
-  applyTheme(getPreferredTheme(), !!localStorage.getItem('inkguy-theme'));
+  const savedTheme = localStorage.getItem('inkguy-theme');
+  applyTheme(savedTheme || (darkModeQuery && darkModeQuery.matches ? 'dark' : 'light'), false);
 
   themeToggles.forEach(toggle => {
     toggle.addEventListener('click', () => {
@@ -432,7 +440,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Follow OS theme changes until the user picks a theme explicitly.
-  const darkModeQuery = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
   if (darkModeQuery) {
     const handleOsThemeChange = (event) => {
       if (!localStorage.getItem('inkguy-theme')) {

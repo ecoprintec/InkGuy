@@ -4,7 +4,6 @@
   --text-secondary: #4b5563;
   --muted: #6b7280;
   --line: #e5e7eb;
-  --line-strong: #d1d5db;
   --bg: #f8fafc;
   --bg-subtle: #f1f5f9;
   --bg-white: #ffffff;
@@ -14,7 +13,6 @@
   --header-bg: rgba(255, 255, 255, 0.88);
   --header-border: #e5e7eb;
   --primary: #165dff;
-  --primary-dark: #0f46c8;
   --primary-fill: #165dff;
   --primary-fill-hover: #0f46c8;
   --primary-light: #4080ff;
@@ -23,7 +21,6 @@
   --accent-text: #165dff;
   --radius: 20px;
   --radius-sm: 12px;
-  --radius-lg: 28px;
   --shadow: 0 16px 40px -10px rgba(17, 24, 39, 0.06);
   --shadow-hover: 0 24px 50px -10px rgba(22, 93, 255, 0.15);
   --hero-gradient: linear-gradient(135deg, #ffffff 0%, #f4f8ff 48%, #eef4ff 100%);
@@ -51,7 +48,6 @@
   --text-secondary: #94a3b8;
   --muted: #94a3b8;
   --line: #26334a;
-  --line-strong: #334155;
   --bg: #0b0f19;
   --bg-subtle: #0f172a;
   --bg-white: #121929;
@@ -61,7 +57,6 @@
   --header-bg: rgba(11, 15, 25, 0.88);
   --header-border: #1e293b;
   --primary: #3b82f6;
-  --primary-dark: #2563eb;
   --primary-fill: #2563eb;
   --primary-fill-hover: #1d4ed8;
   --primary-light: #60a5fa;
@@ -208,7 +203,10 @@ img {
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
@@ -433,7 +431,7 @@ p {
   border: 1px solid var(--line);
   border-radius: 34px;
   box-shadow: var(--shadow);
-  transition: transform 0.5s ease, background 0.3s ease, border-color 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -441,7 +439,6 @@ p {
 .hero-visual img {
   width: 100%;
   border-radius: 18px;
-  display: block;
   animation: float 4s ease-in-out infinite;
 }
 
@@ -462,20 +459,8 @@ p {
 .pricing-grid,
 .setup-grid {
   display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 18px;
-}
-
-.stats-grid {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.card-grid,
-.setup-grid {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.pricing-grid {
-  grid-template-columns: repeat(4, 1fr);
 }
 
 .card,
@@ -584,7 +569,6 @@ p {
   border-radius: 50%;
   font-weight: 900;
 }
-
 
 .support-panel,
 .contact-panel {
@@ -719,7 +703,7 @@ textarea {
 
 @media (max-width: 980px) {
   .header-actions {
-    display: none !important;
+    display: none;
   }
 
   .mobile-header-tools {
@@ -733,7 +717,6 @@ textarea {
   }
 
   .nav {
-    display: flex !important;
     position: fixed;
     top: var(--header-height);
     right: 0;
@@ -851,7 +834,7 @@ textarea {
 
   /* Default open inside mobile drawer or open on toggle */
   .nav .dropdown.is-open .dropdown-content {
-    display: block !important;
+    display: block;
     animation: drawerSubmenuFade 0.2s ease;
   }
 
@@ -922,6 +905,11 @@ textarea {
   .process-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -930,26 +918,16 @@ textarea {
   }
 
   .header-inner {
-    display: flex !important;
     align-items: center;
     justify-content: space-between;
     gap: 14px;
     padding: 10px 0;
-    min-height: 72px;
   }
 
   .brand {
     flex: 1;
     min-width: 0;
   }
-
-  .mobile-header-tools {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-
 
   .section {
     padding: 64px 0;
@@ -977,12 +955,26 @@ textarea {
   .button {
     width: 100%;
   }
+
+  .scroll-to-top {
+    right: 20px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 a.card {
   display: block;
-  text-decoration: none;
-  color: inherit;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
@@ -1002,13 +994,11 @@ a.card:hover h3 {
 
 .setup-image {
   width: 100%;
-  height: auto;
   border-radius: 18px;
   margin-bottom: 20px;
   box-shadow: 0 12px 24px rgba(22, 93, 255, 0.08);
   object-fit: cover;
   aspect-ratio: 4/3;
-  display: block;
 }
 
 /* Dropdown Menu */
@@ -1038,7 +1028,6 @@ a.card:hover h3 {
   color: var(--text-secondary);
   font-size: 14px;
   font-weight: 600;
-  text-decoration: none;
   transition: 0.2s ease;
 }
 
@@ -1120,21 +1109,11 @@ a.card:hover h3 {
 }
 
 .scroll-to-top svg {
-  display: block;
   transition: transform 0.2s ease;
 }
 
 .scroll-to-top:hover svg {
   transform: translateY(-1px);
-}
-
-@media (max-width: 640px) {
-  .scroll-to-top {
-    bottom: 20px;
-    right: 20px;
-    width: 44px;
-    height: 44px;
-  }
 }
 
 /* FAQ Accordion Styles */
@@ -1309,9 +1288,6 @@ a.card:hover h3 {
 
   .mobile-bottom-cta .button {
     flex: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     gap: 6px;
     padding: 12px 14px;
     font-size: 14px;
@@ -1367,7 +1343,6 @@ a.card:hover h3 {
 
 .footer-contact-info a {
   color: #fff;
-  text-decoration: none;
   transition: color 0.2s ease;
 }
 
@@ -1396,7 +1371,6 @@ a.card:hover h3 {
 .footer-links li a {
   font-size: 14px;
   color: var(--footer-text);
-  text-decoration: none;
   transition: color 0.2s ease, transform 0.2s ease;
   display: inline-block;
 }
@@ -1428,31 +1402,11 @@ a.card:hover h3 {
 
 .footer-bottom-links a {
   color: var(--footer-text);
-  text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .footer-bottom-links a:hover {
   color: #fff;
-}
-
-@media (max-width: 980px) {
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
-  }
-}
-
-@media (max-width: 640px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 
 /* ==========================================================================
@@ -1589,7 +1543,6 @@ a.card:hover h3 {
   font-size: 15px;
   font-weight: 700;
   color: var(--text-primary);
-  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
