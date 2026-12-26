@@ -103,8 +103,8 @@ body {
   margin: 0;
   color: var(--ink);
   font-family:
-    "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
-    "Noto Sans KR", "Segoe UI", sans-serif;
+    "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
   line-height: 1.6;
   background: var(--bg);
   overflow-x: clip;
@@ -199,8 +199,8 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--theme-btn-bg);
   border: 1px solid var(--theme-btn-border);
@@ -250,12 +250,13 @@ img {
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  width: 24px;
-  height: 18px;
+  /* 아이콘은 24×18px로 유지하되 터치 영역은 44×44px로 확보 */
+  width: 44px;
+  height: 44px;
+  padding: 13px 10px;
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 0;
   z-index: 110;
 }
 
@@ -778,7 +779,17 @@ textarea {
     transition-delay: 0s;
   }
 
+  /* iOS Safari는 body만 잠겨도 스크롤이 새므로 html까지 잠그고 body를 고정한다.
+     메뉴 열 때 이미 상단으로 이동하므로 fixed 전환 시 위치 손실이 없다 */
+  html.menu-open {
+    overflow: hidden;
+  }
+
   body.menu-open {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
     overflow: hidden;
   }
 
@@ -1031,7 +1042,8 @@ a.card:hover h3 {
 
 @media (min-width: 981px) {
   .dropdown:hover .dropdown-content,
-  .dropdown:focus-within .dropdown-content {
+  .dropdown:focus-within .dropdown-content,
+  .dropdown.is-open .dropdown-content {
     display: block;
   }
 }
@@ -1609,6 +1621,12 @@ a.card:hover h3 {
 /* ============================================================
    인라인 스타일 통합 — 흩어진 style 속성을 공통 클래스로 이동 (2026-12)
    ============================================================ */
+/* 문의 폼 서비스 자동 선택 시 일시적 하이라이트 */
+#service.service-highlight {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
 .form-honeypot {
   position: absolute;
   width: 1px;

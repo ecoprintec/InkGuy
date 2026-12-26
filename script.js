@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function setMenuState(isOpen) {
       if (isOpen) syncHeaderHeight();
+      document.documentElement.classList.toggle('menu-open', isOpen);
       body.classList.toggle('menu-open', isOpen);
       menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       menuToggle.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
@@ -89,14 +90,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.innerWidth > 980 && trigger) trigger.setAttribute('aria-expanded', 'true');
       });
       dropdown.addEventListener('mouseleave', () => {
-        if (window.innerWidth > 980 && trigger) trigger.setAttribute('aria-expanded', 'false');
+        if (window.innerWidth > 980) {
+          dropdown.classList.remove('is-open');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        }
       });
       dropdown.addEventListener('focusin', () => {
         if (window.innerWidth > 980 && trigger) trigger.setAttribute('aria-expanded', 'true');
       });
       dropdown.addEventListener('focusout', event => {
-        if (window.innerWidth > 980 && !dropdown.contains(event.relatedTarget) && trigger) {
-          trigger.setAttribute('aria-expanded', 'false');
+        if (window.innerWidth > 980 && !dropdown.contains(event.relatedTarget)) {
+          dropdown.classList.remove('is-open');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
         }
       });
     });
@@ -134,8 +139,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Keep keyboard focus within the open mobile drawer and close it with Escape.
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && body.classList.contains('menu-open')) {
-        closeMenu(true);
+      if (e.key === 'Escape') {
+        if (body.classList.contains('menu-open')) {
+          closeMenu(true);
+          return;
+        }
+        // 데스크톱 드롭다운이 키보드로 열려 있으면 Escape로 닫는다
+        dropdowns.forEach(dropdown => {
+          if (dropdown.classList.contains('is-open')) {
+            dropdown.classList.remove('is-open');
+            const trigger = dropdown.querySelector(':scope > a');
+            if (trigger) {
+              trigger.setAttribute('aria-expanded', 'false');
+              trigger.focus({ preventScroll: true });
+            }
+          }
+        });
         return;
       }
 
@@ -161,16 +180,24 @@ document.addEventListener('DOMContentLoaded', () => {
       if (window.innerWidth > 980 && body.classList.contains('menu-open')) closeMenu();
     });
 
-    // Keep the service trigger's expanded state aligned when the desktop menu opens by focus.
+    // 데스크톱 드롭다운: Enter/Space는 서브메뉴 토글(앵커 이동 방지), ArrowDown은 첫 항목으로 포커스
     serviceTriggers.forEach(trigger => {
+      const dropdown = trigger.closest('.dropdown');
       trigger.addEventListener('keydown', event => {
-        if (window.innerWidth > 980 && (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ')) {
-          const submenu = document.getElementById(trigger.getAttribute('aria-controls'));
-          const firstLink = submenu && submenu.querySelector('a[href]');
-          if (firstLink && event.key !== 'Enter') {
-            event.preventDefault();
-            trigger.setAttribute('aria-expanded', 'true');
-            firstLink.focus();
+        if (window.innerWidth <= 980 || !dropdown) return;
+        if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (event.key === 'ArrowDown') {
+            const submenu = document.getElementById(trigger.getAttribute('aria-controls'));
+            const firstLink = submenu && submenu.querySelector('a[href]');
+            if (firstLink) {
+              dropdown.classList.add('is-open');
+              trigger.setAttribute('aria-expanded', 'true');
+              firstLink.focus({ preventScroll: true });
+            }
+          } else {
+            const isOpen = dropdown.classList.toggle('is-open');
+            trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
           }
         }
       });
@@ -330,12 +357,8 @@ document.addEventListener('DOMContentLoaded', () => {
           serviceSelect.selectedIndex = i;
           serviceSelect.dispatchEvent(new Event('change'));
           // Visual focus and highlight feedback
-          serviceSelect.style.borderColor = 'var(--primary)';
-          serviceSelect.style.boxShadow = '0 0 0 3px rgba(22, 93, 255, 0.2)';
-          setTimeout(() => {
-            serviceSelect.style.borderColor = '';
-            serviceSelect.style.boxShadow = '';
-          }, 1800);
+          serviceSelect.classList.add('service-highlight');
+          setTimeout(() => serviceSelect.classList.remove('service-highlight'), 1800);
           break;
         }
       }
