@@ -34,20 +34,49 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    // `focus()`에 의존한 스크롤은 iOS Safari에서 동작하지 않고, `html { scroll-behavior: smooth }`
+    // 때문에 즉시 이동하지 않는다. 드로어가 `body.menu-open`으로 스크롤이 잠기기 전에 상단으로 이동한다.
+    function scrollToTopInstantly() {
+      const root = document.documentElement;
+      const previousBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';   // CSS의 smooth 스크롤 무력화
+
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch (error) {
+        window.scrollTo(0, 0);              // options 인자를 받지 못하는 브라우저 대비
+      }
+
+      if (window.scrollY !== 0) root.scrollTop = 0;
+      root.style.scrollBehavior = previousBehavior;
+
+      // 진행 중이던 smooth 스크롤이 남아 몇 px 밀리는 경우 대비
+      requestAnimationFrame(() => {
+        if (window.scrollY === 0) return;
+        root.style.scrollBehavior = 'auto';
+        root.scrollTop = 0;
+        root.style.scrollBehavior = previousBehavior;
+      });
+    }
+
     function toggleMenu() {
       const shouldOpen = !body.classList.contains('menu-open');
+      if (shouldOpen) {
+        scrollToTopInstantly();
+        nav.scrollTop = 0;
+      }
       setMenuState(shouldOpen);
       if (shouldOpen) {
         requestAnimationFrame(() => {
           const firstLink = nav.querySelector('a[href]');
-          if (firstLink) firstLink.focus();
+          if (firstLink) firstLink.focus({ preventScroll: true });
         });
       }
     }
 
     function closeMenu(restoreFocus = false) {
       setMenuState(false);
-      if (restoreFocus) menuToggle.focus();
+      if (restoreFocus) menuToggle.focus({ preventScroll: true });
     }
 
     menuToggle.addEventListener('click', toggleMenu);
